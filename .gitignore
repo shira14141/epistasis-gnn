@@ -2,3 +2,17 @@ node_modules/
 dist/
 .env
 *.log
+
+# Large data files — exceed GitHub's 100 MB limit
+variant_summary.txt.gz
+*.gz
+
+# Local IDE and Claude settings
+.vscode/
+.claude/settings.local.json
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
