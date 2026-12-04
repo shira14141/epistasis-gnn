@@ -23,6 +23,7 @@ synthetic data (downloads ~100 MB on first run, cached afterwards).
 
 from __future__ import annotations
 
+import os
 import logging
 import random
 
@@ -48,6 +49,9 @@ from genomic_risk.models.gnn import EpistasisGNN
 from genomic_risk.training.epistasis_data import generate_epistasis_dataset
 from genomic_risk.training.synthetic import generate_synthetic_patient
 from genomic_risk.training.trainer import TrainingConfig, train
+
+IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "images")
+os.makedirs(IMAGES_DIR, exist_ok=True)
 
 # ── Configuration ──────────────────────────────────────────────────────────────
 USE_CLINVAR = True
@@ -115,7 +119,7 @@ def plot_gene_graph(gene_graph: nx.Graph) -> None:
     plt.legend(handles=legend_handles, loc="upper left", fontsize=9, title="Pathway")
     plt.axis("off")
     plt.tight_layout()
-    plt.savefig("gene_interaction_graph.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "gene_interaction_graph.png"), dpi=150)
     plt.show()
 
 
@@ -146,7 +150,7 @@ def plot_training_curves(result) -> None:
         axes[1].grid(alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("training_curves.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "training_curves.png"), dpi=150)
     plt.show()
 
 
@@ -180,7 +184,7 @@ def plot_sensitivity_sweep(sweep: dict[str, list[float]], severities: list[float
         ax.grid(alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig("gene_sensitivity_sweep.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "gene_sensitivity_sweep.png"), dpi=150)
     plt.show()
 
 
@@ -223,7 +227,7 @@ def plot_synergy_heatmap(synergy_matrix: np.ndarray, gene_panel: list[str]) -> N
         fontweight="bold", fontsize=11,
     )
     plt.tight_layout()
-    plt.savefig("synergy_heatmap.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "synergy_heatmap.png"), dpi=150)
     plt.show()
 
 
@@ -281,7 +285,7 @@ def plot_combination_bars(
                         fontsize=7, color="#333")
 
     plt.tight_layout()
-    plt.savefig("combination_bars.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "combination_bars.png"), dpi=150)
     plt.show()
 
 
@@ -300,7 +304,7 @@ def plot_couple_risk(risk_result) -> None:
     plt.title("Offspring Risk Distribution (5 000 Monte Carlo Simulations)", fontsize=13)
     plt.legend()
     plt.tight_layout()
-    plt.savefig("couple_risk.png", dpi=150)
+    plt.savefig(os.path.join(IMAGES_DIR, "couple_risk.png"), dpi=150)
     plt.show()
 
 

@@ -4,7 +4,7 @@ Most genetic risk tools score mutations one at a time. Real disease risk often d
 
 This project models a patient's genome as a **gene-interaction graph** and uses a **Graph Attention Network** to predict disease risk. It then ranks which gene combinations drive that risk, measured against a Bliss Independence baseline.
 
-![Gene interaction graph](gene_interaction_graph.png)
+![Gene interaction graph](docs/images/gene_interaction_graph.png)
 
 ## What it does
 
@@ -76,15 +76,15 @@ Explainability: gene/pathway importance, attention, Bliss synergy ranking
 
 `clinical/couple_calculator.py` converts each parent's profile into a per-gene allele dosage, simulates many offspring with Mendelian segregation (each parent passes one copy of each gene), scores every simulated child with the trained model, and reports the offspring risk distribution.
 
-![Offspring risk distribution](couple_risk.png)
+![Offspring risk distribution](docs/images/couple_risk.png)
 
 ## Results and visualisations
 
 | | |
 |---|---|
-| ![Training curves](training_curves.png) | ![Synergy heatmap](synergy_heatmap.png) |
+| ![Training curves](docs/images/training_curves.png) | ![Synergy heatmap](docs/images/synergy_heatmap.png) |
 | Training loss and test AUC | Pairwise Bliss synergy |
-| ![Gene sensitivity sweep](gene_sensitivity_sweep.png) | ![Top combinations](combination_bars.png) |
+| ![Gene sensitivity sweep](docs/images/gene_sensitivity_sweep.png) | ![Top combinations](docs/images/combination_bars.png) |
 | Risk vs. severity per gene | Top pairs and triplets by synergy |
 
 ## Project structure
