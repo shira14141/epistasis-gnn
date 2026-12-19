@@ -106,6 +106,7 @@ scripts/
   test_15_patients.py    DNA-input validation on 15 synthetic patients
 evaluation/
   run_evaluation.py      baselines, graph ablations, LOPO, circularity, calibration
+  clinvar_validation.py  external check against real ClinVar single-variant data
   results.json           recorded results and seeds for the tables above
 tests/
   test_evaluation.py     unit tests for the evaluation harness
@@ -209,6 +210,70 @@ including generalising it to unseen pairs, but that is not clinical
 validity. Real validation needs real patient data, which this project
 does not have.
 
+### External check: ClinVar (single variants only)
+
+`evaluation/clinvar_validation.py` runs the one external check the
+public data actually supports. ClinVar classifies **single variants**,
+not patient outcomes for variant pairs, so it cannot serve as an
+external test set for the pair model — and it is not used as one here.
+What it can check is (a) how much real classified evidence exists for
+each panel gene, and (b) whether the generator's per-gene severity
+assumptions line up with real ClinVar classifications. Source: NCBI
+ClinVar `variant_summary.txt.gz` (file dated 2026-12-15, MD5
+`2695614285848a7e59f03cce90280fc3`), GRCh38 rows only; the raw file is
+processed locally and not committed. Reproduce with:
+
+```bash
+python -m evaluation.clinvar_validation --summary /path/to/variant_summary.txt.gz
+```
+
+Coverage across the panel: 80,053 GRCh38 rows — 21,808
+Pathogenic/Likely-pathogenic, 21,277 Benign/Likely-benign, 21,415
+uncertain significance, 12,958 conflicting and 2,595 other. The
+"pathogenic fraction" below is P/LP ÷ (P/LP + B/LB); VUS and
+conflicting classifications are excluded from it. "Assumed severity"
+is the mean severity at which the synthetic generator probes the gene.
+
+| Gene | ClinVar rows | P/LP | B/LB | Pathogenic fraction | Assumed severity |
+|---|---|---|---|---|---|
+| BRCA1 | 15,633 | 4,325 | 3,760 | 0.535 | 0.537 |
+| BRCA2 | 21,863 | 5,797 | 5,905 | 0.495 | 0.483 |
+| TP53 | 3,969 | 1,171 | 1,170 | 0.500 | 0.521 |
+| MLH1 | 6,373 | 1,963 | 1,675 | 0.540 | 0.559 |
+| MSH2 | 8,266 | 2,199 | 2,289 | 0.490 | 0.533 |
+| PTEN | 4,199 | 1,345 | 920 | 0.594 | 0.521 |
+| RB1 | 4,751 | 977 | 1,521 | 0.391 | 0.521 |
+| VHL | 2,168 | 448 | 591 | 0.431 | 0.521 |
+| LDLR | 4,669 | 2,066 | 1,020 | 0.669 | 0.450 |
+| PCSK9 | 1,570 | 18 | 602 | 0.029 | 0.450 |
+| APOE | 299 | 19 | 119 | 0.138 | 0.563 |
+| CFTR | 6,293 | 1,480 | 1,705 | 0.465 | 0.592 |
+
+What this shows, honestly:
+
+- **Coverage is real but uneven.** The cancer-panel genes carry
+  thousands of classified variants each, while APOE has only 299 rows
+  (138 classified P/LP or B/LB) and PCSK9 only 18 P/LP variants — real
+  evidence for parts of the panel is thin.
+- **The generator's severity assumptions do not track ClinVar.** The
+  Spearman rank correlation between assumed severity and the ClinVar
+  pathogenic fraction across the 12 genes is ρ = −0.089 (p = 0.78) —
+  effectively no relationship. The gene with the highest real
+  pathogenic fraction, LDLR (0.669), is probed at the joint-lowest
+  assumed severity, and PCSK9's classified variants are almost all
+  benign (fraction 0.029) at the same assumed severity. With n = 12
+  this is a coarse check, and the fraction also reflects which
+  variants get submitted to ClinVar (ascertainment), not a gene's
+  population-level pathogenicity — but there is no support here for
+  treating the generator's per-gene severities as empirically
+  calibrated.
+- **What this does not prove:** anything about pairs. No public
+  dataset used here links variant *combinations* in a patient to a
+  clinical outcome, so the synergy/redundancy claims of the pair model
+  remain validated only against the generator's own assumptions. A
+  real external test still requires patient-level data with variant
+  pairs and outcomes.
+
 ## Limitations
 
 - Research and learning project, not a clinical tool.
@@ -216,7 +281,7 @@ does not have.
 - Training relies partly on synthetic patients, so learned synergies reflect the biological assumptions encoded in the data generator. The evaluation above quantifies this: under a shifted labelling rule, AUC collapses to roughly chance.
 - The curated graph's edge weights come from the same curated knowledge that defined the complementary pairs. The LOPO protocol removes the tested pair's edge, but the remaining graph is still prior knowledge, not de-novo discovery.
 - Predicted probabilities are not calibrated out of the box (raw ECE 0.084 out-of-fold for the curated-graph GAT); Platt scaling fitted on held-out data reduces this to 0.007, but until it is applied, do not read outputs as literal disease risks.
-- No external validation has been run: all evaluation data is synthetic. Validating against ClinVar-only labels (without the generator's rules) is an open limitation and has not been done yet.
+- External validation is only partial. All model evaluation data is synthetic. A ClinVar check at the single-variant level has been run (see "External check: ClinVar" above): it confirms panel coverage but finds no correlation (Spearman ρ = −0.089) between the generator's per-gene severity assumptions and real ClinVar pathogenic fractions. ClinVar does not label variant pairs in patients, so the pair model itself still has no external validation; that requires patient-level data with variant pairs and clinical outcomes, which this project does not have.
 - DNA input assumes coding sequences aligned to the reference protein. Non-coding and structural variants are out of scope.
 
 ## Tech stack

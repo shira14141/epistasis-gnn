@@ -407,5 +407,161 @@
         "train_shifted_test_original_auc": 0.6193309620596207
       }
     }
+  },
+  "clinvar": {
+    "source": "https://ftp.ncbi.nlm.nih.gov/pub/clinvar/tab_delimited/variant_summary.txt.gz",
+    "assembly": "GRCh38",
+    "scope": "ClinVar classifies single variants, not patient outcomes for variant pairs; this section validates panel coverage and the generator's per-gene severity assumptions only. It is not an external test set for the pair-risk model.",
+    "totals": {
+      "total_grch38_rows": 80053,
+      "pathogenic_or_likely_pathogenic": 21808,
+      "benign_or_likely_benign": 21277,
+      "uncertain_significance": 21415,
+      "conflicting": 12958,
+      "other": 2595
+    },
+    "per_gene": {
+      "BRCA1": {
+        "total_grch38_rows": 15633,
+        "pathogenic_or_likely_pathogenic": 4325,
+        "benign_or_likely_benign": 3760,
+        "uncertain_significance": 2561,
+        "conflicting": 2926,
+        "other": 2061,
+        "n_classified_pathogenic_or_benign": 8085,
+        "pathogenic_fraction": 0.5349412492269635,
+        "assumed_severity_mean": 0.5375
+      },
+      "BRCA2": {
+        "total_grch38_rows": 21863,
+        "pathogenic_or_likely_pathogenic": 5797,
+        "benign_or_likely_benign": 5905,
+        "uncertain_significance": 4357,
+        "conflicting": 5759,
+        "other": 45,
+        "n_classified_pathogenic_or_benign": 11702,
+        "pathogenic_fraction": 0.4953854042044095,
+        "assumed_severity_mean": 0.4833333333333334
+      },
+      "TP53": {
+        "total_grch38_rows": 3969,
+        "pathogenic_or_likely_pathogenic": 1171,
+        "benign_or_likely_benign": 1170,
+        "uncertain_significance": 962,
+        "conflicting": 537,
+        "other": 129,
+        "n_classified_pathogenic_or_benign": 2341,
+        "pathogenic_fraction": 0.5002135839384878,
+        "assumed_severity_mean": 0.5208333333333334
+      },
+      "CFTR": {
+        "total_grch38_rows": 6293,
+        "pathogenic_or_likely_pathogenic": 1480,
+        "benign_or_likely_benign": 1705,
+        "uncertain_significance": 2559,
+        "conflicting": 414,
+        "other": 135,
+        "n_classified_pathogenic_or_benign": 3185,
+        "pathogenic_fraction": 0.46467817896389324,
+        "assumed_severity_mean": 0.5916666666666667
+      },
+      "APOE": {
+        "total_grch38_rows": 299,
+        "pathogenic_or_likely_pathogenic": 19,
+        "benign_or_likely_benign": 119,
+        "uncertain_significance": 124,
+        "conflicting": 17,
+        "other": 20,
+        "n_classified_pathogenic_or_benign": 138,
+        "pathogenic_fraction": 0.13768115942028986,
+        "assumed_severity_mean": 0.5633333333333334
+      },
+      "PCSK9": {
+        "total_grch38_rows": 1570,
+        "pathogenic_or_likely_pathogenic": 18,
+        "benign_or_likely_benign": 602,
+        "uncertain_significance": 773,
+        "conflicting": 171,
+        "other": 6,
+        "n_classified_pathogenic_or_benign": 620,
+        "pathogenic_fraction": 0.02903225806451613,
+        "assumed_severity_mean": 0.45
+      },
+      "LDLR": {
+        "total_grch38_rows": 4669,
+        "pathogenic_or_likely_pathogenic": 2066,
+        "benign_or_likely_benign": 1020,
+        "uncertain_significance": 1203,
+        "conflicting": 341,
+        "other": 39,
+        "n_classified_pathogenic_or_benign": 3086,
+        "pathogenic_fraction": 0.6694750486066104,
+        "assumed_severity_mean": 0.45
+      },
+      "MLH1": {
+        "total_grch38_rows": 6373,
+        "pathogenic_or_likely_pathogenic": 1963,
+        "benign_or_likely_benign": 1675,
+        "uncertain_significance": 2190,
+        "conflicting": 525,
+        "other": 20,
+        "n_classified_pathogenic_or_benign": 3638,
+        "pathogenic_fraction": 0.539582188015393,
+        "assumed_severity_mean": 0.5592592592592592
+      },
+      "MSH2": {
+        "total_grch38_rows": 8266,
+        "pathogenic_or_likely_pathogenic": 2199,
+        "benign_or_likely_benign": 2289,
+        "uncertain_significance": 2296,
+        "conflicting": 1458,
+        "other": 24,
+        "n_classified_pathogenic_or_benign": 4488,
+        "pathogenic_fraction": 0.4899732620320856,
+        "assumed_severity_mean": 0.5333333333333334
+      },
+      "PTEN": {
+        "total_grch38_rows": 4199,
+        "pathogenic_or_likely_pathogenic": 1345,
+        "benign_or_likely_benign": 920,
+        "uncertain_significance": 1632,
+        "conflicting": 258,
+        "other": 44,
+        "n_classified_pathogenic_or_benign": 2265,
+        "pathogenic_fraction": 0.5938189845474614,
+        "assumed_severity_mean": 0.5208333333333334
+      },
+      "RB1": {
+        "total_grch38_rows": 4751,
+        "pathogenic_or_likely_pathogenic": 977,
+        "benign_or_likely_benign": 1521,
+        "uncertain_significance": 1920,
+        "conflicting": 280,
+        "other": 53,
+        "n_classified_pathogenic_or_benign": 2498,
+        "pathogenic_fraction": 0.3911128903122498,
+        "assumed_severity_mean": 0.5208333333333334
+      },
+      "VHL": {
+        "total_grch38_rows": 2168,
+        "pathogenic_or_likely_pathogenic": 448,
+        "benign_or_likely_benign": 591,
+        "uncertain_significance": 838,
+        "conflicting": 272,
+        "other": 19,
+        "n_classified_pathogenic_or_benign": 1039,
+        "pathogenic_fraction": 0.43118383060635224,
+        "assumed_severity_mean": 0.5208333333333334
+      }
+    },
+    "severity_assumption_check": {
+      "method": "Spearman rank correlation between each gene's mean probed severity in the synthetic generator (run_evaluation._conditions) and its ClinVar pathogenic fraction (P/LP share of variants classified P/LP or B/LB, GRCh38)",
+      "n_genes": 12,
+      "spearman_rho": -0.08914369779008366,
+      "p_value": 0.7829307721323607,
+      "caveat": "n is the 12-gene panel, so this is a coarse sanity check on the ordering of assumptions, not evidence about pair interactions or clinical validity. The pathogenic fraction also reflects which variants are submitted to and classified in ClinVar (ascertainment), not a gene's population-level pathogenicity."
+    },
+    "source_last_modified": "2026-12-15",
+    "source_md5": "2695614285848a7e59f03cce90280fc3"
   }
 }

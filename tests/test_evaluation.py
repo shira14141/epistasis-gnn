@@ -155,6 +155,70 @@ def test_platt_scaling_calibrates_overconfident_scores():
         expected_calibration_error(y, raw)
 
 
+def test_clinvar_classify_significance():
+    from evaluation.clinvar_validation import classify_significance
+
+    assert classify_significance("Pathogenic") == "pathogenic"
+    assert classify_significance("Likely pathogenic") == "pathogenic"
+    assert classify_significance("Pathogenic/Likely pathogenic") == \
+        "pathogenic"
+    assert classify_significance("Benign") == "benign"
+    assert classify_significance("Likely benign") == "benign"
+    assert classify_significance("Benign/Likely benign") == "benign"
+    assert classify_significance("Uncertain significance") == "uncertain"
+    assert classify_significance(
+        "Conflicting classifications of pathogenicity") == "conflicting"
+    # Ambiguous / compound labels are never forced into P or B.
+    assert classify_significance("Pathogenic, drug response") == "other"
+    assert classify_significance("not provided") == "other"
+    assert classify_significance("") == "other"
+    assert classify_significance(None) == "other"
+    # Case and surrounding whitespace do not matter.
+    assert classify_significance("  likely Pathogenic ") == "pathogenic"
+
+
+def test_clinvar_count_panel_rows_filters_and_buckets():
+    from evaluation.clinvar_validation import (
+        count_panel_rows,
+        pathogenic_fraction,
+    )
+
+    def row(gene, assembly, sig):
+        return {"GeneSymbol": gene, "Assembly": assembly,
+                "ClinicalSignificance": sig}
+
+    rows = [
+        row("BRCA1", "GRCh38", "Pathogenic"),
+        row("BRCA1", "GRCh38", "Likely benign"),
+        row("BRCA1", "GRCh38", "Uncertain significance"),
+        row("BRCA1", "GRCh37", "Pathogenic"),        # wrong assembly
+        row("TP53", "GRCh38", "Conflicting classifications of pathogenicity"),
+        row("NOTAGENE", "GRCh38", "Pathogenic"),     # off panel
+        row("brca1", "GRCh38", "Pathogenic"),        # symbol case differs
+    ]
+    counts = count_panel_rows(rows)
+    assert counts["BRCA1"]["total"] == 3
+    assert counts["BRCA1"]["pathogenic"] == 1
+    assert counts["BRCA1"]["benign"] == 1
+    assert counts["BRCA1"]["uncertain"] == 1
+    assert counts["TP53"]["conflicting"] == 1
+    assert counts["TP53"]["total"] == 1
+    assert counts["CFTR"]["total"] == 0
+    # Pathogenic fraction uses only P/LP vs B/LB, never VUS/conflicting.
+    assert pathogenic_fraction(counts["BRCA1"]) == pytest.approx(0.5)
+    assert pathogenic_fraction(counts["TP53"]) is None
+    assert pathogenic_fraction(counts["CFTR"]) is None
+
+
+def test_clinvar_assumed_severities_cover_panel():
+    from evaluation.clinvar_validation import assumed_severities
+
+    assumed = assumed_severities()
+    assert set(assumed) == set(GENES)
+    # Every probed severity lies in the generator's probe range.
+    assert all(0.20 <= v <= 0.80 for v in assumed.values())
+
+
 def test_gat_smoke():
     torch = pytest.importorskip("torch")  # noqa: F841
     from evaluation.run_evaluation import GATModel
