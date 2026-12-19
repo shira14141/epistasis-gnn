@@ -1,0 +1,411 @@
+{
+  "data": {
+    "n": 2700,
+    "positives": 240,
+    "positive_rate": 0.08888888888888889,
+    "source": "synthetic contrast probes mirroring training/epistasis_data.py; labels come from the generator's own rules, so this measures learnability/generalisation, not clinical validity"
+  },
+  "seeds": {
+    "data": 0,
+    "cv_repeats": [
+      0,
+      1
+    ],
+    "gat": 0,
+    "circularity_test_data": 123
+  },
+  "gat_epochs": 20,
+  "cross_validation_5fold_x2": {
+    "Max severity only": {
+      "auc": {
+        "mean": 0.3757367886178861,
+        "std": 0.016854983215762235,
+        "values": [
+          0.37296747967479676,
+          0.3537432249322493,
+          0.3805047425474255,
+          0.41285569105691056,
+          0.35971375338753386,
+          0.3820714769647696,
+          0.3629319105691057,
+          0.3820291327913279,
+          0.39024390243902435,
+          0.3603065718157181
+        ]
+      },
+      "pr_auc": {
+        "mean": 0.06721756077812022,
+        "std": 0.0018258155242005343,
+        "values": [
+          0.06708454547698729,
+          0.06475933464356905,
+          0.06772684921271405,
+          0.07115489928511473,
+          0.06561318963129363,
+          0.06809365615077878,
+          0.06544158982385456,
+          0.06783829778097952,
+          0.06875348238133414,
+          0.06570976339457646
+        ]
+      }
+    },
+    "Logistic regression": {
+      "auc": {
+        "mean": 0.9551024728997289,
+        "std": 0.005802605808021036,
+        "values": [
+          0.9604505420054201,
+          0.9495680894308943,
+          0.9449525745257452,
+          0.9666327913279134,
+          0.9517276422764227,
+          0.9599424119241192,
+          0.9554539295392954,
+          0.9525745257452575,
+          0.9546917344173442,
+          0.9550304878048781
+        ]
+      },
+      "pr_auc": {
+        "mean": 0.7322680728634745,
+        "std": 0.03783840643801776,
+        "values": [
+          0.7556606090811158,
+          0.71317145834011,
+          0.6564978317369091,
+          0.7939288994196702,
+          0.7445801470726994,
+          0.7764753577812733,
+          0.6920596136368532,
+          0.7391477526971066,
+          0.72435949188672,
+          0.7267995669822886
+        ]
+      },
+      "ece_oof": 0.02230723170177113,
+      "brier_oof": 0.04410074633923274
+    },
+    "Logistic + pairwise products": {
+      "auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pr_auc": {
+        "mean": 1.0000000000000002,
+        "std": 0.0,
+        "values": [
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002
+        ]
+      },
+      "ece_oof": 0.0026789446455334773,
+      "brier_oof": 0.00012749926358919376
+    },
+    "MLP (64)": {
+      "auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pr_auc": {
+        "mean": 1.0000000000000002,
+        "std": 0.0,
+        "values": [
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002,
+          1.0000000000000002
+        ]
+      },
+      "ece_oof": 0.004009865543877406,
+      "brier_oof": 0.00020048737262514277
+    },
+    "GAT (curated graph)": {
+      "auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pr_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "ece_oof": 0.08425517468063921,
+      "brier_oof": 0.043214558597483424
+    },
+    "GAT (shuffled edges)": {
+      "auc": {
+        "mean": 0.9902100271002711,
+        "std": 0.00553559340151744,
+        "values": [
+          0.9936907181571816,
+          0.9936907181571816,
+          0.9777269647696477,
+          0.9890752032520326,
+          0.9865345528455284,
+          0.9924203929539295,
+          0.9865768970189702,
+          0.9940718157181572,
+          0.9990260840108401,
+          0.9892869241192412
+        ]
+      },
+      "pr_auc": {
+        "mean": 0.9231487721483624,
+        "std": 0.04359211198722454,
+        "values": [
+          0.9496919247251867,
+          0.9517490702429612,
+          0.8242949088178886,
+          0.9082545803446056,
+          0.9090463272930336,
+          0.9390045154795992,
+          0.890879870704886,
+          0.9560204656690026,
+          0.9920910495666817,
+          0.9104550086397794
+        ]
+      },
+      "ece_oof": 0.11918647859549322,
+      "brier_oof": 0.08141136976433377
+    },
+    "GAT (no edges)": {
+      "auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "pr_auc": {
+        "mean": 1.0,
+        "std": 0.0,
+        "values": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "ece_oof": 0.007640720566967798,
+      "brier_oof": 0.002466002842784636
+    }
+  },
+  "leave_one_pair_out": {
+    "protocol": "held-out pair's combined cases excluded from training; for GAT variants the held-out pair's edge is also removed from the graph (both directions, after shuffling where applicable) so the graph cannot encode the tested pair",
+    "models": {
+      "Logistic regression": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 0.5542140921409213,
+          "BRCA2+TP53": 0.5022357723577235,
+          "TP53+RB1": 0.9659485094850949,
+          "TP53+PTEN": 0.970840108401084,
+          "PTEN+VHL": 0.9618970189701896,
+          "RB1+VHL": 0.9522628726287262,
+          "LDLR+PCSK9": 0.9438075880758807,
+          "APOE+LDLR": 0.504539295392954
+        },
+        "mean_auc": 0.7944681571815717
+      },
+      "Logistic + pairwise products": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 0.6841192411924119,
+          "BRCA2+TP53": 0.7140243902439024,
+          "TP53+RB1": 0.9243902439024391,
+          "TP53+PTEN": 0.9233739837398374,
+          "PTEN+VHL": 0.8817073170731707,
+          "RB1+VHL": 0.8675067750677506,
+          "LDLR+PCSK9": 0.7782791327913279,
+          "APOE+LDLR": 0.7545663956639567
+        },
+        "mean_auc": 0.8159959349593495
+      },
+      "MLP (64)": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 0.6291192411924119,
+          "BRCA2+TP53": 0.5551084010840109,
+          "TP53+RB1": 1.0,
+          "TP53+PTEN": 1.0,
+          "PTEN+VHL": 1.0,
+          "RB1+VHL": 1.0,
+          "LDLR+PCSK9": 0.786111111111111,
+          "APOE+LDLR": 0.3265582655826559
+        },
+        "mean_auc": 0.7871121273712738
+      },
+      "GAT (curated graph)": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 0.9943631436314363,
+          "BRCA2+TP53": 1.0,
+          "TP53+RB1": 1.0,
+          "TP53+PTEN": 1.0,
+          "PTEN+VHL": 0.8927642276422765,
+          "RB1+VHL": 0.9552845528455284,
+          "LDLR+PCSK9": 0.9996341463414634,
+          "APOE+LDLR": 1.0
+        },
+        "mean_auc": 0.9802557588075881
+      },
+      "GAT (shuffled edges)": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 1.0,
+          "BRCA2+TP53": 0.8891869918699187,
+          "TP53+RB1": 0.9961246612466125,
+          "TP53+PTEN": 1.0,
+          "PTEN+VHL": 0.9988482384823849,
+          "RB1+VHL": 0.9916937669376694,
+          "LDLR+PCSK9": 1.0,
+          "APOE+LDLR": 1.0
+        },
+        "mean_auc": 0.9844817073170732
+      },
+      "GAT (no edges)": {
+        "per_pair_auc": {
+          "BRCA1+TP53": 1.0,
+          "BRCA2+TP53": 1.0,
+          "TP53+RB1": 1.0,
+          "TP53+PTEN": 1.0,
+          "PTEN+VHL": 1.0,
+          "RB1+VHL": 1.0,
+          "LDLR+PCSK9": 1.0,
+          "APOE+LDLR": 1.0
+        },
+        "mean_auc": 1.0
+      }
+    }
+  },
+  "calibration_platt": {
+    "protocol": "Platt scaling fitted per CV fold on a stratified 25% calibration slice of the training fold; metrics on pooled out-of-fold test predictions, CV seed 0",
+    "models": {
+      "Logistic + pairwise products": {
+        "ece_before": 0.003207208863120521,
+        "ece_after_platt": 0.0007514155028495761,
+        "brier_before": 0.00015172210420017607,
+        "brier_after_platt": 1.550801632121908e-05,
+        "auc_raw": 1.0,
+        "auc_after_platt": 1.0
+      },
+      "GAT (curated graph)": {
+        "ece_before": 0.07257700264532115,
+        "ece_after_platt": 0.006724392386016462,
+        "brier_before": 0.041691642459808415,
+        "brier_after_platt": 0.0011976888973657858,
+        "auc_raw": 0.9978539972899728,
+        "auc_after_platt": 1.0
+      }
+    }
+  },
+  "circularity": {
+    "shifted_rule": "complementary pair positive only at severity >=0.50; single mutation positive at >=0.80; same-pathway pair positive at >=0.65",
+    "test_positive_rate_original": 0.08888888888888889,
+    "test_positive_rate_shifted": 0.15555555555555556,
+    "models": {
+      "Logistic regression": {
+        "train_original_test_original_auc": 0.9563075880758808,
+        "train_original_test_shifted_auc": 0.5554396407685881,
+        "train_shifted_test_original_auc": 0.7956131436314363
+      },
+      "Logistic + pairwise products": {
+        "train_original_test_original_auc": 1.0,
+        "train_original_test_shifted_auc": 0.43473579782790306,
+        "train_shifted_test_original_auc": 0.7290193089430894
+      },
+      "MLP (64)": {
+        "train_original_test_original_auc": 1.0,
+        "train_original_test_shifted_auc": 0.42769527986633255,
+        "train_shifted_test_original_auc": 0.7523729674796749
+      },
+      "GAT (curated graph)": {
+        "train_original_test_original_auc": 1.0,
+        "train_original_test_shifted_auc": 0.490657894736842,
+        "train_shifted_test_original_auc": 0.6134231029810298
+      },
+      "GAT (shuffled edges)": {
+        "train_original_test_original_auc": 0.9950779132791328,
+        "train_original_test_shifted_auc": 0.3840236006683375,
+        "train_shifted_test_original_auc": 0.4899796747967479
+      },
+      "GAT (no edges)": {
+        "train_original_test_original_auc": 1.0,
+        "train_original_test_shifted_auc": 0.5016468253968254,
+        "train_shifted_test_original_auc": 0.6193309620596207
+      }
+    }
+  }
+}
